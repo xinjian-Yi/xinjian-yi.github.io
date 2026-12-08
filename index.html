@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal notebook about networking and distributed computing.">
+  <title>Systems notebook</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./timing.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="./">Notebook</a>
+      <nav aria-label="Main navigation">
+        <a href="#request">Page request</a>
+        <a href="#notes">Study notes</a>
+        <a href="https://github.com/xinjian-Yi">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="container hero" aria-labelledby="intro">
+      <div class="hero-copy">
+        <h1 id="intro">Systems notebook</h1>
+        <p class="lead">I study how programs communicate, share work, and handle failure.</p>
+        <a class="button" href="#request">Inspect this page load</a>
+      </div>
+      <section class="request" id="request" aria-labelledby="request-title">
+        <header class="request-head">
+          <h2 id="request-title">This page load</h2>
+          <span class="protocol" data-protocol></span>
+        </header>
+        <dl class="stages">
+          <div><dt>DNS lookup</dt><dd data-timing="dns">n/a</dd></div>
+          <div><dt>Connection setup</dt><dd data-timing="connection">n/a</dd></div>
+          <div><dt>Time to first byte</dt><dd data-timing="firstByte">n/a</dd></div>
+        </dl>
+        <p class="measurement-note" data-note>Live measurements from your browser.</p>
+      </section>
+    </section>
+    <section class="notes-band" id="notes" aria-labelledby="notes-title">
+      <div class="container notes-inner">
+        <h2 id="notes-title">Study notes</h2>
+        <div>
+          <details open>
+            <summary>Transport and video</summary>
+            <p>TCP streams need framing. UDP chunks need enough information for reassembly.</p>
+          </details>
+          <details>
+            <summary>From domain name to response</summary>
+            <p>DNS resolves the host. TLS protects the HTTP exchange.</p>
+          </details>
+          <details>
+            <summary>Counting across partitions</summary>
+            <p>MapReduce groups matching words before summing their counts.</p>
+          </details>
+          <details>
+            <summary>Evaluating a model</summary>
+            <p>A held-out test set measures error on unseen examples.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container site-footer">
+    <span>Networking and distributed computing</span>
+    <a href="#main">Back to top</a>
+  </footer>
+</body>
+</html>
