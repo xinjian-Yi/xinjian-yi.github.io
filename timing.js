@@ -18,5 +18,5 @@ if (navigation && navigation.responseStart > 0) {
   }
   document.querySelector("[data-protocol]").textContent = navigation.nextHopProtocol;
   document.querySelector("[data-note]").textContent =
-    "Timings describe your browser’s navigation. A zero can indicate a reused connection or a cached lookup.";
+    "A zero can indicate a cached lookup or reused connection.";
 }

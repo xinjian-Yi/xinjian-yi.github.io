@@ -98,6 +98,7 @@ summary { min-height: 52px; cursor: pointer; padding: var(--space-md) 0; }
 summary:hover, details[open] summary { color: var(--color-accent); }
 details > p { color: var(--color-ink-2); margin-bottom: var(--space-lg); }
 .site-footer span { color: var(--color-ink-2); }
+.site-footer a { white-space: nowrap; }
 
 @media (max-width: 40rem) {
   .header-inner { align-items: flex-start; flex-direction: column; padding-block: var(--space-md); gap: var(--space-sm); }
