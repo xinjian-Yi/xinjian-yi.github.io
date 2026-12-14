@@ -1,5 +1,5 @@
 import * as T from './three.js';
-import {ink, random, display, label, walnut, vista, paper, notebook} from './ink.js';
+import {ink, random, display, label, walnut, vista, paper, notebook} from './ink.js?v=2';
 const {PI:pi,sin,cos}=Math, vec=(...a)=>new T.Vector3(...a), rnd=random();
 const cache=new Map();
 function paint(color,roughness=.55,metalness=0,map=null){
@@ -343,12 +343,12 @@ export function room(scene){
   function item(name,x,z,angle=0){
     const p=group(scene,x,0,z);p.rotation.y=angle;p.userData.topic=name;parts[name]=p;return p;
   }
-  const crt=computer(item('research',0,-.838));
-  const keyset=group(parts.research,0,.028,1.949);keys(keyset);
+  const crt=computer(item('playground',0,-.838));
+  const keyset=group(parts.playground,0,.028,1.949);keys(keyset);
   const scope=radio(item('source',-2.569,-.6,.245));
   const books=library(item('shelf',2.564,-.964,-.205));
   journal(item('systems',2.426,1.182,-.244));
-  papers(item('paper',-2.435,1.16,.209));
+  papers(item('research',-2.435,1.16,.209));
   const buddy=friend(item('about',3.48,.381,-.334));
   const shade=lightFixture(item('lamp',-4.155,-1.281));
   const leaves=group(scene,4.217,0,-1.465);plant(leaves);
@@ -365,8 +365,11 @@ export function room(scene){
   add(scene,new T.PointLight(0xffb06e,2.1,4.8,1.65),3.557,1.941,1.495);
   const sunBlue=new T.Color(0x90c9ff),sunGold=new T.Color(0xffecc4);
   let last=-1;
+  let chosen=0,shown=-1;
+  function pattern(n){chosen=n}
   function animate(t,day,topic,mouse){
-    if(t-last>1/20||t<last){
+    if(t-last>1/20||t<last||shown!==chosen){
+      crt.select(chosen);shown=chosen;
       crt.update(t);scope.update(t);last=t;
     }
     steam(t);buddy(t,topic==='about',mouse);shade(1-day);
@@ -377,5 +380,5 @@ export function room(scene){
     sun.intensity=2.08+day*1.26;fill.intensity=.66+day*.63;
     warm.intensity=4.1*(1-day);lamp.intensity=19*(1-day);
   }
-  return {parts,animate,leaves,mug,keyset,books,crt,scope};
+  return {parts,animate,pattern,leaves,mug,keyset,books,crt,scope};
 }

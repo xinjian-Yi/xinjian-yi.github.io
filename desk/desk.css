@@ -94,3 +94,9 @@ li{border-bottom:1px solid var(--edge);padding:12px 0}
   #subtitle{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.effect{padding:3px 0}
+.effect i{width:13px;height:13px;border-radius:50%;border:1px solid var(--edge)}
+.effect[aria-pressed=true]{color:var(--mint)}
+.effect[aria-pressed=true] i{background:var(--mint);box-shadow:0 0 14px #82ffc68c}
+@media(max-width:440px){#subtitle{letter-spacing:.04em;font-size:8px}}

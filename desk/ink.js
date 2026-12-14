@@ -121,10 +121,10 @@ export function paper(){
     const rnd=random(),dark='#273338';
     c.fillStyle='#fff6e1';c.fillRect(0,0,768,1024);c.fillStyle=dark;
     c.fillRect(55,81,658,4);
-    c.font='21px monospace';c.fillText('X. YI  ET AL.                                     01',56,68);
-    c.font='bold 56px Georgia, serif';c.fillText('Self-Regression-Test',55,157);
-    c.font='31px Georgia, serif';c.fillText('Persistent Behavioral Contracts for',55,208);
-    c.fillText('Skill-Evolving Agents',55,247);
+    c.font='21px monospace';c.fillText('X. YI   /  ML                                     01',56,68);
+    c.font='bold 56px Georgia, serif';c.fillText('Research notes',55,157);
+    c.font='31px Georgia, serif';c.fillText('How do agents learn new skills',55,208);
+    c.fillText('and keep the old ones?',55,247);
     c.fillStyle='#ca663b';c.fillRect(55,283,657,3);
     c.font='bold 26px Georgia, serif';c.fillStyle=dark;c.fillText('Abstract',55,336);
     for(let j=0;j<2;j++) for(let i=0;i<34;i++){
@@ -138,7 +138,7 @@ export function paper(){
     for(let i=0;i<8;i++){
       c.fillStyle=(i===2||i===6)?'#e07246':'#387867';c.fillRect(406+i*38,337,30,69);c.fillStyle='#387867';c.fillRect(406+i*38,413,30,69);
     }
-    c.font='18px monospace';c.fillText('Fig. 1   Test replay',407,508);
+    c.font='18px monospace';c.fillText('Fig. 1   Skill updates',407,508);
     c.strokeStyle='#ef5e35';c.lineWidth=5;c.beginPath();c.ellipse(501,372,29,49,.2,0,tau);c.stroke();
     c.fillStyle='#ffcf5f67';c.fillRect(54,563,313,16);c.fillRect(54,581,207,16);
   });
@@ -158,7 +158,8 @@ export function notebook(){
 // Emulated phosphor, with an animated torus-knot projection and a separate signal trace.
 export function display(scope=false){
   const w=scope?384:768,h=scope?256:480;
-  return ink(w,h,(c,t)=>{
+  let mode=0;
+  const screen=ink(w,h,(c,t)=>{
     c.save();c.clearRect(0,0,w,h);c.beginPath();c.roundRect(0,0,w,h,scope?32:46);c.clip();
     c.fillStyle=ramp(c.createRadialGradient(w*.5,h*.5,0,w*.5,h*.5,w*.63),...(scope?
       ['#57361d','#271b13','#0e1112']:['#103e42','#092930','#021019']));
@@ -169,39 +170,55 @@ export function display(scope=false){
     for(let i=0;i<h;i+=32){c.beginPath();c.moveTo(0,i);c.lineTo(w,i);c.stroke()}
     c.shadowColor=tint;c.shadowBlur=12;c.fillStyle=tint;c.strokeStyle=tint;
     if(scope){
-      c.font='bold 26px monospace';c.fillText('DEERFLOW',30,49);
+      c.font='bold 26px monospace';c.fillText('OPEN SOURCE',30,49);
       c.beginPath();c.lineWidth=4;
       for(let x=14;x<w-14;x++)c.lineTo(x,132+sin(.052*x+2*t)*(34+24*cos(x*.03-3*t)));
       c.stroke();c.font='19px monospace';c.fillText('CH 1     2.0 V     5 ms',30,229);
     }else{
-      c.font='bold 21px monospace';c.fillText('>_  SKILL LAB',47,56);
-      c.fillText('01 / REPLAY',584,56);
-      c.font='bold 128px monospace'; c.fillText('SRT',51,268);
-      c.font='26px monospace';c.fillText('Self-Regression-Test',53,314);
+      c.font='bold 24px monospace';c.fillText('>_   xinjian@desk',47,59);
+      c.fillText(['01 / 03','02 / 03','03 / 03'][mode],611,59);
+      c.font='bold 108px monospace';c.fillText('hello',48,268);
+      if(t%1.3<.86)c.fillRect(374,257,38,12);
+      c.font='26px monospace';c.fillText('~ / Xinjian Yi',56,320);
       const a=.48*t;
-      c.shadowBlur=0;c.lineWidth=1.7;
-      for(let k=0;k<36;k++){
-        const u=tau*k/36,r=88+26*cos(3*u+a);
-        const x=r*cos(2*u),y=r*sin(2*u);
-        const X=x*cos(a)+y*sin(a),Y=y*cos(a)-x*sin(a);
-        c.beginPath();
-        for(let j=0;j<=40;j++){
-          const v=tau*j/40,xx=X+35*cos(v)*cos(2*u+a),yy=Y+35*cos(v)*sin(2*u+a),z=50*sin(3*u+a)+35*sin(v);
-          c.lineTo(539+xx*1.14,237+yy*.65+z*.94);
+      c.shadowBlur=0;c.lineWidth=1.8;
+      if(mode===0){
+        for(let k=0;k<36;k++){
+          const u=tau*k/36,r=84+24*cos(3*u+a);
+          const x=r*cos(2*u),y=r*sin(2*u);
+          const X=x*cos(a)+y*sin(a),Y=y*cos(a)-x*sin(a);
+          c.beginPath();
+          for(let j=0;j<=40;j++){
+            const v=tau*j/40,xx=X+34*cos(v)*cos(2*u+a),yy=Y+34*cos(v)*sin(2*u+a),z=48*sin(3*u+a)+34*sin(v);
+            c.lineTo(561+xx*1.09,237+yy*.65+z*.94);
+          }
+          c.strokeStyle='rgba(115,255,222,'+(.569+.39*cos(3*u+a))+')';c.stroke();
         }
-        c.strokeStyle='rgba(115,255,222,'+(.52+.39*cos(3*u+a))+')'; c.stroke();
+      }else if(mode===1){
+        for(let k=0;k<480;k++){
+          const d=k/239.5-1,r=Math.sqrt(1-d*d),angle=a*1.9+k*2.4;
+          const x=r*cos(angle),z=r*sin(angle),y=d*cos(.47)+z*sin(.47),depth=z*cos(.47)-d*sin(.47);
+          const s=(depth+1)*.5;
+          disc(c,562+x*137,240+y*137,1.4+s*2.3,'rgba(119,255,223,'+(.18+.82*s)+')');
+        }
+      }else{
+        for(let k=0;k<25;k++){
+          c.beginPath();
+          for(let i=-70;i<=70;i++){
+            const x=i*1.86,y=Math.exp(-i*i/1520)*(58*sin(.11*i+k*.16+3*t)+24*cos(.04*i-2*t));
+            c.lineTo(563+x+(k-12)*1.6,241+(k-12)*5.81+y);
+          }
+          c.strokeStyle='rgba(115,255,222,'+(.29+.025*k)+')';c.stroke();
+        }
       }
-      c.shadowBlur=6;
-      for(let i=0;i<8;i++){
-        const good=(i!==2&&i!==6)||t%7>3.5;
-        c.fillStyle=good?tint:'#ff9269';
-        c.fillRect(54+i*39,403,30,17);
-      }
-      c.fillStyle=tint;c.font='bold 22px monospace';c.fillText(t%7>3.5?'PATCH     8 / 8':'REPLAY    6 / 8',488,421);
+      c.shadowBlur=6;c.fillStyle=tint;c.fillRect(49,381,670,1);
+      c.font='bold 25px monospace';c.fillText('AGENTS    /    LLMs    /    RL    /    SYSTEMS',53,427);
     }
     c.shadowBlur=0;c.fillStyle='#00000040';
     for(let i=0;i<h;i+=4)c.fillRect(0,i,w,1.15);
     c.fillStyle=ramp(c.createLinearGradient(0,0,w*.45,h),'#ffffff20','#f8ffe500','#8ef0ff04');
     c.fillRect(0,0,w,h);c.restore();
   },true);
+  screen.select=n=>{mode=n};
+  return screen;
 }

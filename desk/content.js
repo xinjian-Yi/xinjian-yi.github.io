@@ -24,17 +24,17 @@ const books=[
   ]
 ];
 export const labels={
-  research:['Research','研究'], shelf:['Learning shelf','学习书架'], source:['Open source','开源'],
-  paper:['Paper','论文'], systems:['Systems','系统笔记'], about:['About me','关于我']
+  playground:['Playground','互动屏幕'], shelf:['Learning shelf','学习书架'], source:['Open source','开源'],
+  research:['Research','研究笔记'], systems:['Systems','系统笔记'], about:['About me','关于我']
 };
 export function entries(zh) {
   const pick=(en,cn)=>zh?cn:en;
   const lessons=[['Agent loop','智能体循环'],['Attention','注意力机制'],['DPO lab','偏好优化 DPO'],['PPO','强化学习 PPO'],['Inference scheduler','推理调度']];
   return {
-    research:{
-      title:'Self-Regression-Test',
-      text:pick('Can a skill update quietly break something an agent used to do well? We turn past runs into tests, then replay them before accepting an edit.','智能体学会一项新技能时，会不会丢掉以前的能力？我们把过去的运行记录变成测试，每次更新技能前都重跑一遍。'),
-      links:[[pick('Project page','项目主页'),site+'SRT/'],[pick('Replay a skill update','回放一次技能更新'),site+'SRT/method-figure.html'],[pick('Watch the short film','观看短片'),site+'SRT/#film'],[pick('Source code','项目代码'),github+'xinjian-Yi/SRT']]
+    playground:{
+      title:pick('Hello, world.','你好，世界。'),
+      text:pick('I’m Xinjian Yi. I made a little screensaver for my desk. Click the monitor or choose a pattern to see how these shapes move.','我是 Xinjian Yi，给自己的书桌做了个小屏保。点电脑屏幕，或者选一个图案，看看它会怎么动。'),
+      patterns:[pick('Orbiting rings','旋转光环'),pick('Point cloud','球形点云'),pick('Waves','起伏波形')]
     },
     shelf:{
       title:pick('Learning shelf','学习书架'),
@@ -46,10 +46,10 @@ export function entries(zh) {
       text:pick('One fix keeps code inside Feishu messages intact. Another lets DingTalk collect an image even when the text field is empty. Here are my patches and their review threads.','一处修复让飞书消息里的代码保持原样，另一处让钉钉在文本为空时也能接收图片。这里可以看我的补丁和评审讨论。'),
       links:[[pick('CLI and tool previews','命令行与工具预览')+'  ·  #9279',github+'bytedance/deer-flow/pull/9279'],[pick('Feishu and DingTalk','飞书和钉钉')+'  ·  #9280',github+'bytedance/deer-flow/pull/9280']]
     },
-    paper:{
-      title:pick('The SRT paper','SRT 论文'),
-      text:pick('A search agent puts the right passage first but repeats another passage twice. Follow this example to see what a ranking score can miss.','搜索智能体把正确的段落排到了第一，却在后面重复列出同一段。这个例子说明，只看一个排名分数会漏掉什么。'),
-      links:[[pick('Read on arXiv','在 arXiv 阅读'),'https://arxiv.org/abs/2611.36802'],[pick('Reranking example','查看重排序案例'),site+'SRT/reranker-example.html']]
+    research:{
+      title:pick('How agents learn','智能体怎么学'),
+      text:pick('How can an agent pick up a new skill without losing an old one? In Self-Regression-Test, we turn past successes into tests for each update.','智能体怎样在学会新技能的同时保住旧本领？在 Self-Regression-Test 这项工作里，我们把过去做对的案例变成测试，用它们检查每次更新。'),
+      links:[[pick('SRT project','SRT 项目'),site+'SRT/'],[pick('Paper on arXiv','阅读论文'),'https://arxiv.org/abs/2611.36802'],[pick('Code','项目代码'),github+'xinjian-Yi/SRT'],[pick('Replay a skill update','回放技能更新'),site+'SRT/method-figure.html'],[pick('Short film','研究短片'),site+'SRT/#film']]
     },
     systems:{
       title:pick('Systems notebook','系统笔记'),
@@ -58,7 +58,7 @@ export function entries(zh) {
     },
     about:{
       title:pick('Hi, I’m Xinjian Yi.','你好，我是 Xinjian Yi。'),
-      text:pick('I study what AI agents forget when they update their skills. This little green explorer came from the mountain scene on my GitHub profile.','我研究智能体更新技能时会遗忘什么。桌上这个系红围巾的小家伙，来自我 GitHub 封面里的山间湖畔。'),
+      text:pick('I’m curious about how agents learn, how language models change after pretraining, and what makes inference fast. I collect the code I’m learning from on the shelf.','我对智能体怎样学习、大模型后训练和推理加速感兴趣。书架上放着我用来学习的代码，从工具调用到推理调度，都能找到具体例子。'),
       links:[['GitHub  ·  @xinjian-Yi',github+'xinjian-Yi'],[pick('Public repositories','公开仓库'),github+'xinjian-Yi?tab=repositories']]
     }
   };

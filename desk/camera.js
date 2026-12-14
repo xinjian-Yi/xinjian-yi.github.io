@@ -1,17 +1,17 @@
 import * as T from './three.js';
-import {room} from './room.js';
+import {room} from './room.js?v=2';
 
 const V=(...a)=>new T.Vector3(...a), clamp=T.MathUtils.clamp;
 const details={
   // Object center, camera direction, desired width and height, label anchor.
-  research:[[0,1.32,.72],[-.11,.19,1],3.55,3.24,[0,2.614,.13]],
+  playground:[[0,1.32,.72],[-.11,.19,1],3.55,3.24,[0,2.614,.13]],
   shelf:[[0,.975,.34],[-.105,.25,1],2.63,2.55,[0,1.99,.11]],
   source:[[0,.643,.41],[.087,.2,1],2.17,1.78,[0,1.264,.2]],
   systems:[[0,.214,0],[.04,1,.42],1.98,2.25,[0,.17,.648]],
-  paper:[[0,.142,0],[-.02,1,.45],1.89,2.25,[0,.14,.704]],
+  research:[[0,.142,0],[-.02,1,.45],1.89,2.25,[0,.14,.704]],
   about:[[0,.84,0],[-.11,.16,1],1.97,2.05,[.075,1.60,0]]
 };
-export function start(pins,highlight,activate,fallback){
+export function start(pins,highlight,activate,fallback,cycle){
   const canvas=document.querySelector('canvas');
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -31,10 +31,10 @@ export function start(pins,highlight,activate,fallback){
     for(const [o,[p,s]] of base){o.position.copy(p);o.scale.copy(s)}
     if(vertical){
       const place=(o,x,z,s)=>{o.position.x=x;o.position.z=z;o.scale.setScalar(s)};
-      place(parts.research,0,-1.49,.91);place(keyset,0,2.22,.6);
+      place(parts.playground,0,-1.49,.91);place(keyset,0,2.22,.6);
       place(parts.shelf,1.346,.028,.595);
       place(parts.source,-1.364,.106,.63);
-      place(parts.systems,1.03,1.572,.774);place(parts.paper,-1.064,1.594,.761);
+      place(parts.systems,1.03,1.572,.774);place(parts.research,-1.064,1.594,.761);
       place(parts.about,0,2.132,.625);
       place(parts.lamp,-2.244,-1.531,.878);
       place(mug,-1.824,1.51,.492);place(leaves,1.979,-1.574,.74);
@@ -155,6 +155,8 @@ export function start(pins,highlight,activate,fallback){
         offsetX=clamp(drag.sx-a/w*4.3,vertical?-.79:-1.41,vertical?.79:1.41);
         offsetY=clamp(drag.sy+b/h*2.8,-.7,.9);hover('');refresh();
       }
+    }else if(view==='playground'&&e.pointerType==='mouse'){
+      canvas.style.cursor=point(e)==='playground'?'pointer':'zoom-out';
     }else if(view==='shelf'&&e.pointerType==='mouse'){
       setBook(point(e));
     }else if(!view&&e.pointerType==='mouse'){
@@ -165,6 +167,7 @@ export function start(pins,highlight,activate,fallback){
     if(!drag||!e.isPrimary)return;
     const tap=!drag.move;drag=null;
     if(tap){
+      if(view==='playground'&&point(e)==='playground'){cycle();return}
       if(view==='shelf'){
         const n=point(e);
         if(n>=0){
@@ -186,5 +189,5 @@ export function start(pins,highlight,activate,fallback){
   prefers.addEventListener('change',refresh);
   canvas.addEventListener('webglcontextlost',()=>{lost=true;fallback()},{once:true});
   resize();
-  return {select,hover,setBook,light:on=>{targetDay=on?1:0;refresh()}};
+  return {select,hover,setBook,pattern:n=>{studio.pattern(n);refresh()},light:on=>{targetDay=on?1:0;refresh()}};
 }
