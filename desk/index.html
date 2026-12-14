@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1824">
+  <meta name="description" content="Explore Xinjian Yi’s 3D research desk. Open the computer for Self-Regression-Test, the scope for DeerFlow, or a book for an ML exercise.">
+  <title>Xinjian Yi · Research desk</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./desk.css">
+  <link rel="modulepreload" href="./three.js">
+  <link rel="modulepreload" href="./room.js">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div id="stage"><canvas aria-hidden="true"></canvas></div>
+  <div id="veil"></div>
+  <header>
+    <div id="identity"><h1><img src="sign.svg" alt="Xinjian Yi"></h1><p id="subtitle">AI agent research</p></div>
+    <button id="back" hidden><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Desk</span></button>
+    <nav>
+      <button id="lang" aria-label="中文">中</button>
+      <button id="light" aria-label="Change time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+      <button id="index"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></svg><span>Index</span></button>
+    </nav>
+  </header>
+  <main>
+    <div id="pins" aria-label="Desk"></div>
+    <article id="info" hidden></article>
+    <section id="catalog" hidden></section>
+    <div id="loading" role="status"><span></span> Opening the desk</div>
+    <noscript><h2>Research desk</h2><a href="/SRT/">Self-Regression-Test</a> · <a href="https://arxiv.org/abs/2611.36802">Paper</a> · <a href="/">Systems notebook</a> · <a href="https://github.com/xinjian-Yi?tab=repositories">GitHub</a></noscript>
+  </main>
+  <footer>
+    <button id="labels" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M1.5 12Q12 -3 22.5 12Q12 27 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Labels</span></button>
+    <p id="hint"></p>
+    <a href="https://github.com/xinjian-Yi">GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </footer>
+</body></html>
